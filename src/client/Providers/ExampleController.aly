@@ -10,3 +10,5 @@ impl ExampleController
 		print('ExampleController started')
 	end
 end
+
+export default new ExampleController {}

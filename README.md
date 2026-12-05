@@ -94,7 +94,7 @@ Generated folders, all ignored by git: `build/` (Alloy output), `dist/` and `.la
 
 ## Add a provider
 
-Create a file in `src/server/Providers` (or `src/client/Providers`). Forge picks up every module in that folder:
+Create a file in `src/server/Providers` (or `src/client/Providers`). Forge loads every module in that folder and uses its **default export**, which must be an instance of a struct marked `@Provider`:
 
 ```lua
 import { Lifecycle, Provider } from '@shared/forge'
@@ -108,7 +108,11 @@ impl MyService
 		print('MyService started')
 	end
 end
+
+export default new MyService {}
 ```
+
+Without the `export default` line, Forge fails at startup with `BadArgument: MyService carries no @Provider; mark the struct of its default export`.
 
 ## Commands
 

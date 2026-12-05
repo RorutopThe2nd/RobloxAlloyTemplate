@@ -14,3 +14,5 @@ impl ExampleService
 		print(`{player.Name} joined`)
 	end
 end
+
+export default new ExampleService {}
