@@ -1,1 +1,3 @@
-print('server started')
+import { Forge } from '@shared/forge'
+
+new Forge():AddProviders(script.Parent->'Providers'!:GetChildren()):Start()

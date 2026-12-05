@@ -1,0 +1,16 @@
+import { Lifecycle, Provider } from '@shared/forge'
+
+--- An example server provider. Forge starts it, then calls PlayerAdded for each player.
+export struct ExampleService
+end
+
+@Provider({ lifecycles = [ Lifecycle.Start, Lifecycle.PlayerAdded ] })
+impl ExampleService
+	private function Start(self) -> ()
+		print('ExampleService started')
+	end
+
+	private function PlayerAdded(self, player: Player) -> ()
+		print(`{player.Name} joined`)
+	end
+end

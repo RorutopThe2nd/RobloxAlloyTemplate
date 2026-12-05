@@ -1,0 +1,12 @@
+import { Lifecycle, Provider } from '@shared/forge'
+
+--- An example client provider. Forge starts it once the client boots.
+export struct ExampleController
+end
+
+@Provider({ lifecycles = [ Lifecycle.Start ] })
+impl ExampleController
+	private function Start(self) -> ()
+		print('ExampleController started')
+	end
+end
