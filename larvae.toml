@@ -1,0 +1,21 @@
+# larvae turns alloy's `build/` into the shipped `dist/`, and derives
+# `.larvae/build.project.json` (alloy's Rojo project pointed at `dist/`).
+# See https://larvae-luau.github.io/docs/reference/configuration
+[process]
+input = "build"
+output = "dist"
+generator = "retain-lines"
+
+[rojo]
+project = ".alloy/build.project.json"
+
+[rules]
+remove_comments = true
+remove_nil_declaration = true
+compute_expression = true
+remove_unused_if_branch = true
+filter_after_early_return = true
+remove_empty_do = true
+# add_luau_directive writes `--!<value>` and takes one string, so the second
+# directive rides on a newline.
+add_luau_directive = "native\n--!optimize 2"

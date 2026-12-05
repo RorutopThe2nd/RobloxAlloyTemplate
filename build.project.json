@@ -1,6 +1,6 @@
 {
 	"name": "RobloxAlloyTemplate",
 	"tree": {
-		"$path": ".alloy/dist.project.json"
+		"$path": ".larvae/build.project.json"
 	}
 }

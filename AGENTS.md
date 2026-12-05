@@ -17,7 +17,7 @@ Edit the `.aly` and `.alx` sources. Do not edit the Luau that the build writes.
 - `assets` holds binary assets (`.rbxmx` models) that Rojo mounts directly.
 - `tests` holds the specs that `alloy test` writes.
 - The Luau configuration, `.config.luau` or `.luaurc`, sets the language mode and the aliases.
-- `wally.toml` lists the packages that land in `Packages`.
+- `ember.toml` lists the packages that `embr install` puts in `packages/roblox`, which lands in `Packages`.
 
 The `[mount]` table says where each folder lands in the DataModel:
 
@@ -27,9 +27,9 @@ client = ["src/client", "@game/StarterPlayer/StarterPlayerScripts/TS"]
 server = ["src/server", "@game/ServerScriptService/TS"]
 shared = ["src/shared", "@game/ReplicatedStorage/TS"]
 types = ["src/types", "@game/ReplicatedStorage/TS-types"]
-pkg = ["Packages", "@game/ReplicatedStorage/Packages"]
 vdr = ["vendor", "@game/ReplicatedStorage/Vendor"]
 internalassets = ["assets", "@game/ReplicatedStorage/TS/internalassets"]
+roblox-packages = ["packages/roblox", "@game/ReplicatedStorage/Packages"]
 ```
 
 `alloy doc config` explains each key of `alloy.toml`.
@@ -48,14 +48,14 @@ internalassets = ["assets", "@game/ReplicatedStorage/TS/internalassets"]
 The game is built in three steps:
 
 1. `alloy build` writes the **ship** artifact to `build/`. Alloy rewrites every `@alias` require to its `@game/...` instance path, and private methods land on the struct, which Forge needs at runtime (the `check` artifact keeps them in a separate `__private` table, so Forge reports "writes no Start method").
-2. `darklua process build dist --config .darklua.json` minifies and appends `--!native` / `--!optimize 2`. It does not bundle, because darklua cannot resolve `@game`.
-3. `rojo build build.project.json` (or `rojo serve`) reads `.alloy/dist.project.json`, which mounts `dist/` plus `packages/`, `vendor/`, `assets/` and the runtime.
+2. `larvae process` reads `build/` and writes `dist/`, as `larvae.toml` sets. It strips comments, folds constants, and adds `--!native` / `--!optimize 2` to each file. It does not bundle; the `@game/...` requires that Alloy wrote pass through unchanged. It also derives `.larvae/build.project.json` from `.alloy/build.project.json`, with `build/` swapped for `dist/`.
+3. `rojo build build.project.json` (or `rojo serve`) reads `.larvae/build.project.json`, which mounts `dist/` plus `packages/`, `vendor/`, `assets/` and the runtime. larvae writes no empty folders, so create any missing `dist/` folder (such as `dist/types`) before a bare `rojo build`; the dev pipeline does this for you.
 
-Every source that requires through an `@alias` must be an `.aly` file, since only Alloy rewrites the alias. A `.luau` file in `src` is copied as is, so keep it free of `@alias` requires (the Blink output is one).
+Every source that requires through an `@alias` must be an `.aly` file, since only Alloy rewrites the alias. A `.luau` file in `src` is copied as is, so keep it free of `@alias` requires.
 
 `.config.luau` holds the source aliases (`./src/...`) for alloy and luau-lsp. `.luaurc` is no longer read by the build.
 
-For development, `node scripts/dev-pipeline.js` (or `scriptsdev.cmd`) runs `alloy build`, keeps it watching, runs darklua on each rebuild, and serves the dist project with `rojo serve`.
+For development, `node scripts/dev-pipeline.js` (or `scripts\dev.cmd`) runs `alloy build` and `larvae process` once, keeps both watching (`--watch`), and serves the dist project with `rojo serve`. larvae caches by content hash, so a rebuild reprocesses only the files that changed.
 
 `alloy flux` currently reports `UnknownModule: "@roblox-packages/forge"` — an Alloy `flux` limitation with ember packages. `alloy build` and `alloy check` are unaffected; use them as the gate.
 

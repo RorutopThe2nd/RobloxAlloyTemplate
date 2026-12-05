@@ -15,3 +15,7 @@ packages/
 *.rbxl
 *.rbxlx
 .env
+
+# larvae output and cache (derived build project lives in .larvae/)
+dist/
+.larvae/
