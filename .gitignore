@@ -1,0 +1,17 @@
+# Dependencies (never commit)
+node_modules/
+
+# Alloy build output
+build/
+sourcemap.json
+
+# Packages (installed by ember)
+packages/
+.ember-patch/
+
+# Misc
+.DS_Store
+*.rbxl.lock
+*.rbxl
+*.rbxlx
+.env

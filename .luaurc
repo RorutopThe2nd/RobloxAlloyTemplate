@@ -1,0 +1,13 @@
+{
+	"languageMode": "strict",
+	"aliases": {
+		"alloy": "./build/alloy",
+		"shared": "./build/shared",
+		"server": "./build/server",
+		"client": "./build/client",
+		"types": "./build/types",
+		"pkg": "./packages/roblox",
+		"vdr": "./vendor",
+		"roblox-packages": "./packages/roblox"
+	}
+}

@@ -1,0 +1,44 @@
+#:schema .alloy/alloy.schema.json
+[build]
+in = "src"
+out = "build"
+exclude = []
+clean = false
+artifact = "ship"
+
+[emit]
+wait_timeout = 5
+
+[std]
+globals = "none"
+
+[fmt]
+recommended = true
+column_width = 100
+indent_type = "tabs"
+quote_style = "force-single"
+
+[lint]
+recommended = true
+strict = true
+
+[lint.rules]
+raw_require = "allow"
+naming = "allow"
+manual_class = "allow"
+
+[project]
+name = "RobloxAlloyTemplate"
+runtime = "@game/ReplicatedStorage/Alloy"
+sourcemap = true
+source_of_truth = true
+mount_aliases = true
+
+[mount]
+client = ["src/client", "@game/StarterPlayer/StarterPlayerScripts/TS"]
+server = ["src/server", "@game/ServerScriptService/TS"]
+shared = ["src/shared", "@game/ReplicatedStorage/TS"]
+types = ["src/types", "@game/ReplicatedStorage/TS-types"]
+vdr = ["vendor", "@game/ReplicatedStorage/Vendor"]
+internalassets = ["assets", "@game/ReplicatedStorage/TS/internalassets"]
+roblox-packages = ["packages/roblox", "@game/ReplicatedStorage/Packages"]

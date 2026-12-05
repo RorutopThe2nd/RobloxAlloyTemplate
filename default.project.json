@@ -1,0 +1,43 @@
+{
+  "name": "RobloxAlloyTemplate",
+  "tree": {
+    "$className": "DataModel",
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "TS": {
+          "$path": "src/client"
+        }
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "TS": {
+        "$className": "Folder",
+        "internalassets": {
+          "$path": "assets"
+        },
+        "$path": "src/shared"
+      },
+      "Packages": {
+        "$path": "packages/roblox"
+      },
+      "TS-types": {
+        "$path": "src/types"
+      },
+      "Vendor": {
+        "$path": "vendor"
+      },
+      "Alloy": {
+        "$path": "build/alloy.luau"
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "TS": {
+        "$path": "src/server"
+      }
+    }
+  }
+}
